@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patriot Grounds Coffee</title>
+    <!--
+     Link connects the outside CSS file. rel=>"stylesheet" says what the file is
+     href="style.css" says where to find it.
+     -->
+     <link rel="stylesheet" href="style.css">
+</head>
+<!-- body holds everything the visitor sees. -->
+<body>
+
+    <!-- 
+    header is a SEMANTIC (meaning what the content is going to be, or encompass )
+     It marks the top area of the page (logo, title, nav).
+     -->
+    <header class="site-header">
+        <!-- h1 is the main heading. Use only ONE h1 per page. -->
+        <h1 class="logo">Patriot Grounds</h1>    
+        
+        <!-- 
+        nav is a semantic element that means "this holds the main navigation links."
+         It is the child of header. Screen readers can jump straight to it.
+         -->
+         <nav>
+            
+            <!-- ul = Unordered list. It is a bulleted list where order does not matter.
+             Its ONLY direct children should be li elements. Menus of links are usually built as a list.
+             -->
+             <ul class="nav-list">
+                <!--
+                li = List Item. Each li is one entry in the ul (its parent).
+                Inside each li we put an (anchor)link.
+                a href=-"#about" is an ANCHOR LINK: the # means
+                "jump to the element on THIS page whose id is about".
+                The is must match exactly.
+                -->
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#hours">Hours</a></li>
+                <li><a href="#contact">Contact</a></li>
+             </ul>
+         </nav>
+    </header>
+
+    <!--
+    main holds the MAIN content of the page. Use it only once per page. 
+    It sits between <header> and <footer>
+    -->
+ <main>
+
+    <!--
+    section grounds related content under one heading (a "chapter" of the page).
+    Hero banner = the big welcome area at the top.
+    -->
+    <section class="hero">
+        <!-- h2 is a sub-heading. Heading go in order: h1, then h2, then h3, etc.. --> 
+         <h2>Veteran-Owned. Freshly Roasted</h2>
+         <!--P = paragraph of text. -->
+         <p>Strong coffee, warm welcome, served with pride.</p>
+         <!-- 
+         This is also an anchor link that jumps to id="contact", class="button"
+         lets css make this link LOOK like a button.
+         -->
+         <a href="#contact" class="button">Place an Order</a>
+    </section> 
+
+    <!--
+    id="about" gives this section a UNIQUE name. The nav link href="#about" jumps to this section
+    An id may be used only once per page. A class can be reused many times.
+    -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>We are a family coffee shop, started by a retired Veteran. Every cup supports local Veterans.</p>
+        <!--
+        img shows a picture. It has no closing tag.
+        src = where the image file comes from (here, a web address).
+        alt = a text description used by screen readers and shows if the image fails to load. 
+        Always write a meaningful alt. 
+        -->
+        <img src="https://picsum.photos/id/42/3456/2304" alt="Patriot Grounds shop front">
+    </section>
+
+    <!-- Featured drinks section. id="menu" is the target of the Menu nav link. -->
+     <section id="menu" class="featured">
+        <h2>Favorite Drinks</h2>
+        <!--
+         div is a generic box with no meaning. We use it here only wrap the three cards
+         together so CSS flexbox can line them up side by side.
+        -->
+         <div class="cards">
+            <!--
+            article is a semantic element for a self-contained piece of content that would still
+            make sense on its own (like a product card or news story).
+            Each article is one drink. Its children: img, h3, p.
+            The three cards are siblings (same level, same parent).
+            -->
+            <article class="card">
+                <img src="https://picsum.photos/id/63/5000/2813" alt="drip coffee">
+                <!-- h3 is a heading UNDER the h2 above it -->
+                 <h3>Drip coffee</h3>
+                 <p>Our classic daily brew.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://picsum.photos/id/431/5000/3334" alt="vanilla latte">
+                 <h3>Vanilla Latte</h3>
+                 <p>Smooth espresso with steamed milk.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://picsum.photos/id/635/2509/1673" alt="cold brew">
+                 <h3>Cold Brew</h3>
+                 <p>Steeped for 18 hours.</p>
+            </article>
+         </div>
+     </section>
+
+     <!-- Price list section. A table is for data that belongs in rows and columns. -->
+      <section class="prices">
+        <h2>Price List</h2>
+        <!-- table = the whole grid of data. Its structure, from the outside in:
+            table
+                caption                     (title of the table)
+                thread > tr > th            (header row: one row of column titles)
+                tbody > tr > td             (body: one tr per row, one td per cell)
+            Only use a table for real data, never just for page layout. 
+      -->
+            <table>
+                <!-- caption = the title of the table.It must be the FIRST child of table. -->
+            <caption>Drink prices by size</caption>
+            <!-- thead = the Table HEAD group. It holds the header row(s)-->
+             <thead>
+                <!--
+                 tr = Table Row. One tr makes one horizontal row. Its children are cells. 
+                 th = Table header cell. It labels a column. Browsers make th bold and centered by default,
+                 and screen readers announce it as a heading. 
+                 Here it holds the column titles: Drink, Small, Large.
+                -->
+                
+<table>
+    <!-- caption = the title of the table.It must be the FIRST child of table. -->
+    <caption>Drink prices by size</caption>
+
+    <!-- thead = the Table HEAD group. It holds the header row(s)-->
+    <thead>
+        <!--
+         tr = Table Row. One tr makes one horizontal row. Its children are cells.
+         th = Table header cell. It labels a column. Browsers make th bold and centered by default,
+         and screen readers announce it as a heading.
+         Here it holds the column titles: Drink, Small, Large.
+        -->
+        <tr><th>Drink</th><th>Small</th><th>Large</th></tr>
+    </thead>
+
+    <!-- tbody = the Table BODY group. It holds the main data rows. -->
+    <tbody>
+        <!--
+        Each tr below is one data row. td = Table data cell, a normal cell that holds
+        one piece of data. Each row has 3 td to match the 3 th above.
+        Cells line up under the columns by their order.
+        -->
+        <tr><td>Drip Coffee</td><td>$2.50</td><td>$3.50</td></tr>
+        <tr><td>Vanilla Latte</td><td>$4.00</td><td>$5.00</td></tr>
+        <tr><td>Cold Brew</td><td>$3.75</td><td>$4.75</td></tr>
+    </tbody>
+</table>
+
+      </section>
+
+      <!--
+        Hours section. id="hours" is the target of the hours nav link.
+        CSS grid will lay out the three boxes. 
+      -->
+        <section id="hours" class="hours">
+        <h2>Hours</h2>
+         <!-- The wrapper div is the grid container. The three divs inside are the grid items. -->
+         <div class="hours-grid">
+            <!-- br = line BREAK. It forces the text after it onto a new line. It has no closing tag. -->
+             <div>Mon - Fri<br>6 AM - 6 PM</div>
+             <div>Saturday<br>7 AM - 4 PM</div>
+             <div>Sunday<br>8 AM - 2 PM</div>
+         </div>
+     </section>
+
+     <!--
+     Contact / order form section. id="contact" is the target of the Contact link
+     and the Place of an Order button.
+     -->
+     <section id="contact" class="contact">
+        <h2>Order Ahead</h2>
+        <!--
+        form collects information from the visitor.
+        Everything inside is sent together.
+        action = the web address that receives the data (# means nowhere, since we have no server).
+        method="post" sends the data in the body of the request instead of the web address. 
+        -->
+        <form action="#" method="post">
+            <p>
+                <!-- 
+                label = the visible text that names an input.
+                for="name" must match the id of the input it belongs to (id="name" below).
+                This pairing means clicking the label puts the cursor in the box, and screen readers can read it out.
+                -->
+                <label for="name">Name</label>
+                <!--
+                input = a field a used types in. It has no closing tag.
+                type="text" = a normal one-line text box.
+                id="name" = the unique name that the label's "for" points at.
+                name="name" = the name that is sent along with the data when the form is submitted. 
+                required = browser will not submit the form until this is filled in. 
+                -->
+                <input type="text" id="name" name="name" required>
+            </p>
+            <p>
+            <label for="email">Email</label>
+            <!-- 
+            type="email" = the browser checks for an @ sign and shows an email keyboard on phones. -->
+            <input type="email" id="email" name="email" required>
+            </p>
+
+            <p>
+                <label for="pickup">Pickup Date</label>
+            <!--type="date" = shows a calender date picker.  -->
+            <input type="date" id="pickup" name="pickup" required>
+            </p>
+            <p>
+                <label for="drink">Drink</label>
+                <!--
+                select = a drop down menu where the user picks ONE choice. 
+                Its children are option elements, one per choice. 
+                id pairs with the label, name is sent with the form data.
+                -->
+                <select id="drink" name="drink">
+                <!-- 
+                option = one choice in the drop down. The text between the tags is what
+                the user SEES.
+                An option can also have a value attribute (like value="latte") that is what
+                gets SENT. If there is no value, the visible text is sent instead. 
+                 -->
+                <option>Drip Coffee</option>
+                <option> Vanilla Latte</option>
+                <option>Cold Brew</option>
+            </select>
+        </p>
+
+        <!--
+            fieldset = a box that GROUPS related form controls together. 
+            Browsers draw a border around it. Great for a set of buttons. 
+            Its first child should be a legend
+        -->
+            <fieldset>
+                <!--
+                 legend = the TITLE of the fieldset, It appears on the fieldset's border
+                 and tells the user what the group(s) is about. 
+                 -->
+                 <legend>Size</legend>
+                 <!--
+                    Here the input is INSIDE the label, so no for/id is needed. 
+                    type="radio" = a round button where only ONE in the group can be chosen. 
+                    Radio buttons are in the same group when they share the same name (size), 
+                    so picking Large un-selects Small. 
+                    Value = the text sent with the form for whichever radio is chosen.
+                    checked = this one is selected by default. 
+                 -->
+                <label><input type="radio" name="size" value="small" checked> Small</label>
+                <label><input type="radio" name="size" value="large"> Large</label>
+            </fieldset>
+
+            <p>
+                <!--
+                type="checkbox" = a square box that can be turned on or off on its own.
+                Unlike radios, each checkbox is independent.
+                -->
+                <label><input type="checkbox" name="extra" value="oat"> Oat Milk</label>
+            </p>
+
+            <p> 
+                <label for="notes">Notes</label>
+                <!--
+                textures = a multi-line text box for longer messages.
+                Unlike input, it has an opening AND a closing tag.
+                rows="3" - it is a tall enough to show 3 lines of texas.
+                placeholder = light gray hint text that dissapears when the user starts typing.
+                (a placeholder is a hint, it does not replace a label.)
+                -->
+                <textarea id="notes" name="notes" rows="3" placeholder="Anything we should know?"></textarea>
+            </p>
+
+            <p>
+            <!--
+            button type="submit" sends the form. class="button" gives it the same look as the hero link.
+            -->
+            <button type="submit" class="button">Send Order</button>
+            </p>
+        </form>
+     </section>
+ </main>      
+ 
+ <!--
+    footer is a semantic element for the bottom of the page: copyright, contact, links.
+ -->
+    <footer class="site-footer">
+        <!-- &copy; is a character entity. It displays the copyright symbol. -->
+         <p>&copy; 2026 Patriot Grounds Coffee. Thank you for your service</p>
+    </footer>
+</body>
+</html> 

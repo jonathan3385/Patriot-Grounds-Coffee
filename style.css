@@ -1,0 +1,270 @@
+/* ================= Variables & reset ================= */
+
+/* :root is the top of the page (the html element). Custom properties (names that start
+   with two dashes) defined here can be used anywhere in the file, so we change a color
+   in one place instead of many. */
+:root {
+  --navy: #1f2a44;   /* a dark blue we reuse. #1f2a44 is a hex color code */
+  --red: #b22234;    /* a flag red for buttons and accents */
+  --cream: #faf6ef;  /* a soft off-white for the page background */
+  --brown: #6f4e37;  /* coffee brown for the hero banner */
+}
+
+/* The * (universal selector) targets EVERY element on the page. */
+* {
+  /* border-box makes width include padding and border. Without it, a box that is 100% wide
+     plus padding would be wider than its parent and stick out. */
+  box-sizing: border-box;
+}
+
+/* body targets the whole visible page. Many of these properties are INHERITED, which means
+   child elements copy them automatically. */
+body {
+  margin: 0;                                   /* removes the default gap browsers put around the page */
+  font-family: Arial, Helvetica, sans-serif;   /* the font list: browser uses the first one it has */
+  line-height: 1.6;                            /* space between lines = 1.6 times the font size, easier to read */
+  background-color: var(--cream);              /* var(--cream) pulls in the color variable from :root */
+  color: #333;                                 /* dark gray text color, easier on the eyes than pure black */
+}
+
+/* img targets every image. */
+img {
+  max-width: 100%;   /* an image can never be wider than its container, so it shrinks on small screens */
+  height: auto;      /* height adjusts by itself so the picture is not squished */
+}
+
+/* ================= Header & nav (flexbox) ================= */
+
+/* .site-header: the dot means CLASS selector. It targets elements with class="site-header". */
+.site-header {
+  display: flex;                    /* makes this a FLEX CONTAINER: its children (h1 and nav) sit in a row */
+  justify-content: space-between;   /* spreads children along the row: first at left edge, last at right edge */
+  align-items: center;              /* centers the children up and down (the cross axis) */
+  padding: 1rem 2rem;               /* space INSIDE the box: 1rem top and bottom, 2rem left and right (1rem = one font size) */
+  background-color: var(--navy);    /* dark blue bar */
+  color: white;                     /* white text */
+}
+
+/* .logo targets the h1. */
+.logo {
+  margin: 0;   /* removes the default space browsers put around headings, so the bar is not too tall */
+}
+
+/* .nav-list targets the ul inside the nav. */
+.nav-list {
+  display: flex;       /* turns the ul into a flex container so the li items sit in a row instead of stacked */
+  gap: 1.5rem;         /* adds empty space BETWEEN the items without extra margins */
+  list-style: none;    /* removes the bullet dots */
+  margin: 0;           /* removes the default outside space on a ul */
+  padding: 0;          /* removes the default left indent that lists have */
+}
+
+/* Descendant selector: any a that is inside an element with class nav-list. */
+.nav-list a {
+  color: white;             /* links are blue by default, this makes them white */
+  text-decoration: none;    /* removes the underline */
+}
+
+/* :hover is a pseudo-class. It applies only WHILE the mouse is over the element. */
+.nav-list a:hover {
+  color: #ffd166;                /* link turns gold when you point at it */
+  text-decoration: underline;    /* underline appears as feedback */
+}
+
+/* ================= Shared section spacing (box model) ================= */
+/* Box model: every element is a box made of content, then padding (inside space),
+   then border (the edge line), then margin (outside space). */
+
+/* section targets every section element. */
+section {
+  max-width: 900px;       /* the section never gets wider than 900 pixels, keeping lines of text readable */
+  margin: 0 auto;         /* 0 on top and bottom, auto on left and right: the browser splits leftover space equally, which CENTERS the box */
+  padding: 2rem 1.5rem;   /* room inside the section: 2rem top and bottom, 1.5rem left and right */
+}
+
+/* h2 targets every second-level heading. */
+h2 {
+  color: var(--navy);                    /* dark blue heading text */
+  border-bottom: 3px solid var(--red);  /* a red line under the heading: width, style, color */
+  padding-bottom: 0.25rem;               /* a little gap between the text and that line */
+}
+
+/* ================= Hero ================= */
+
+/* .hero is the welcome banner. It is also a section, so it gets the rules above, and
+   the rules below override those where they conflict. */
+.hero {
+  max-width: none;                /* cancels the 900px limit above so the brown banner spans the full width */
+  text-align: center;             /* centers the text and inline items like the button */
+  background-color: var(--brown); /* coffee brown background */
+  color: white;                   /* white text so it is readable on brown */
+  padding: 4rem 1.5rem;           /* lots of space on top and bottom to make the banner feel big */
+}
+
+/* Descendant selector: an h2 inside the hero. It is more specific than plain h2, so it wins. */
+.hero h2 {
+  color: white;        /* white heading instead of navy, which would be hard to see on brown */
+  border: none;        /* removes the red line under the heading */
+  font-size: 2.2rem;   /* bigger text, 2.2 times the normal size */
+}
+
+/* ================= Button with hover transition ================= */
+
+/* .button styles BOTH the hero link and the form submit button because both have class="button". */
+.button {
+  display: inline-block;               /* sits in line with text but still accepts width, padding and margin like a box */
+  padding: 0.7rem 1.5rem;              /* space inside: makes the button big and easy to click */
+  background-color: var(--red);        /* red background */
+  color: white;                        /* white text */
+  border: none;                        /* removes the default gray border on buttons */
+  border-radius: 6px;                  /* rounds the corners */
+  text-decoration: none;               /* removes the underline from the link version */
+  font-size: 1rem;                     /* normal text size (button text is smaller by default) */
+  cursor: pointer;                     /* the mouse turns into a pointing hand to say "clickable" */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  /* ^ A TRANSITION animates a change instead of snapping. This says: when the background
+       color or the transform changes, take 0.3 seconds and ease in and out smoothly.
+       It goes on the NORMAL state so it works in both directions. */
+}
+
+/* .button:hover is the style while the mouse is on the button. */
+.button:hover {
+  background-color: var(--navy);   /* fades from red to navy (thanks to the transition) */
+  transform: scale(1.05);          /* grows the button to 105% of its size, a little pop effect */
+}
+
+/* ================= Cards (flexbox) ================= */
+
+/* .cards is the wrapper around the three article elements. */
+.cards {
+  display: flex;   /* makes the wrapper a flex container so the three cards sit side by side */
+  gap: 1rem;       /* space between the cards */
+}
+
+/* .card is each article. */
+.card {
+  flex: 1;                     /* each card grows to take an EQUAL share of the row, so all three are the same width */
+  background: white;           /* white card on the cream page */
+  border: 1px solid #ddd;      /* thin light-gray outline: width, style, color */
+  border-radius: 8px;          /* rounded corners */
+  padding: 1rem;               /* space between the card edge and its content */
+  text-align: center;          /* centers the heading and text */
+}
+
+/* ================= Table ================= */
+
+/* table targets the price table. */
+table {
+  width: 100%;                /* stretches to fill the section */
+  border-collapse: collapse;  /* merges neighboring cell borders into one line instead of a double line */
+  background: white;          /* white behind the cells */
+}
+
+/* A selector list: the comma means the same rules apply to th AND td. */
+th, td {
+  border: 1px solid #ccc;   /* a thin gray line around every cell */
+  padding: 0.6rem;          /* space inside each cell so text does not touch the lines */
+  text-align: left;         /* lines up the text on the left (th is centered by default) */
+}
+
+/* Only th cells inside the thead (the header row). */
+thead th {
+  background-color: var(--navy);   /* dark blue header row */
+  color: white;                    /* white header text */
+}
+
+/* tbody tr:nth-child(even) targets every even-numbered row (2nd, 4th, ...) in the body.
+   :nth-child is a pseudo-class that picks elements by their position. */
+tbody tr:nth-child(even) {
+  background-color: #f1ebe0;   /* light tan, giving "zebra stripes" so rows are easy to follow */
+}
+
+/* ================= Hours (grid) ================= */
+
+/* .hours-grid is the wrapper div holding the three boxes. */
+.hours-grid {
+  display: grid;                          /* makes it a GRID container: layout in rows AND columns */
+  grid-template-columns: repeat(3, 1fr);  /* three columns. repeat(3, 1fr) means 1fr 1fr 1fr. An fr is one equal share of the free space, so all columns are equal */
+  gap: 1rem;                              /* space between the grid cells */
+}
+
+/* Each div directly inside .hours-grid. */
+.hours-grid div {
+  background-color: var(--navy);   /* dark blue box */
+  color: white;                    /* white text */
+  padding: 1rem;                   /* space inside each box */
+  border-radius: 8px;              /* rounded corners */
+  text-align: center;              /* centers the text */
+}
+
+/* ================= Form ================= */
+
+/* Any label inside a form. */
+form label {
+  display: block;         /* a block takes the full row, so the label sits ABOVE its input instead of beside it */
+  font-weight: bold;      /* bold label text */
+  margin-bottom: 0.25rem; /* small gap between the label and the input below */
+}
+
+/* Labels inside the fieldset (the radio buttons) need to look different from the labels above. */
+fieldset label {
+  display: inline-block;   /* puts Small and Large side by side on one line */
+  margin-right: 1rem;      /* space after each one */
+  font-weight: normal;     /* not bold */
+}
+
+/* Selector list with ATTRIBUTE selectors: input[type="text"] targets only inputs whose
+   type attribute is text. This styles these fields without touching radios or checkboxes. */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;                 /* fills the whole row */
+  padding: 0.5rem;             /* space inside so the typing is not at the very edge */
+  border: 1px solid #999;      /* medium-gray outline */
+  border-radius: 4px;          /* slightly rounded corners */
+  font-size: 1rem;             /* normal text size (fields are smaller by default) */
+}
+
+/* :focus applies while the user has clicked into or tabbed to a field. */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #ffd166;   /* a thick gold ring shows which field is active, helpful for keyboard users */
+}
+
+/* ================= Footer ================= */
+
+/* .site-footer is the footer element. */
+.site-footer {
+  background-color: var(--navy);   /* dark blue bar to match the header */
+  color: white;                    /* white text */
+  text-align: center;              /* centered text */
+  padding: 1.5rem;                 /* space inside the bar */
+}
+
+/* Links inside the footer. */
+.site-footer a {
+  color: #ffd166;   /* gold links so they show up on the dark blue */
+}
+
+/* ================= Responsive: stack things on small screens ================= */
+
+/* A MEDIA QUERY applies the rules inside it ONLY when the condition is true.
+   Here: when the screen is 700 pixels wide or narrower (phones, small windows).
+   Rules in it come later in the file, so they override the earlier ones. */
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;   /* the flex items stack top to bottom instead of left to right */
+    gap: 0.5rem;              /* a little space between the logo and the nav */
+  }
+
+  .cards {
+    flex-direction: column;   /* the three cards stack in one column so they are not squeezed */
+  }
+
+  .hours-grid {
+    grid-template-columns: 1fr;   /* one column instead of three, so the boxes stack */
+  }
+}
